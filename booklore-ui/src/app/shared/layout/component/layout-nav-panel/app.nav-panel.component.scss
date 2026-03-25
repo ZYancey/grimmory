@@ -1,0 +1,267 @@
+// ─── Nav panel container ──────────────────────────────────────────────────────
+.nav-panel {
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-width, 220px);
+  min-width: var(--panel-width, 220px);
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--card-background);
+  border-right: 1px solid var(--p-content-border-color);
+  padding: 0.75rem 0.5rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  animation: panel-in 0.18s ease;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+// ─── Panel header ─────────────────────────────────────────────────────────────
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.4rem 0.6rem;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary-color);
+}
+
+.panel-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.panel-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--text-secondary-color);
+  transition: background 0.15s, color 0.15s;
+
+  i { font-size: 0.75rem; }
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+}
+
+// ─── Shared menu list (libraries / shelves) ───────────────────────────────────
+.panel-menu {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+// ─── Section label inside panel (for shelves / magic shelves) ─────────────────
+.panel-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary-color);
+  padding: 0.3rem 0.6rem 0.2rem;
+  list-style: none;
+
+  &--spaced {
+    margin-top: 0.75rem;
+  }
+}
+
+// ─── Empty state ──────────────────────────────────────────────────────────────
+.panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  color: var(--text-secondary-color);
+  font-size: 0.85rem;
+  list-style: none;
+
+  i { font-size: 1.5rem; }
+}
+
+// ─── Settings panel ───────────────────────────────────────────────────────────
+.settings-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0.25rem 0;
+}
+
+.settings-group-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary-color);
+  padding: 0.3rem 0.6rem 0.3rem;
+  display: block;
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--p-content-border-color);
+  margin: 0.4rem 0.25rem;
+  flex-shrink: 0;
+}
+
+// ─── Action items (notifications / language / theme / docs) ───────────────────
+.settings-action-item-wrap {
+  position: relative;
+}
+
+.settings-action-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: background 0.15s;
+  min-height: 2.25rem;
+
+  i {
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 1.15rem;
+    text-align: center;
+  }
+
+  span { flex: 1; text-align: left; }
+
+  &:hover { background: var(--surface-hover); }
+}
+
+.settings-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  background: red;
+  color: white;
+  border-radius: 999px;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+}
+
+.config-btn {
+  background-color: var(--primary-color);
+  color: var(--primary-contrast-color);
+
+  i { color: var(--primary-contrast-color); }
+
+  &:hover { filter: brightness(1.1); background-color: var(--primary-color); }
+}
+
+// ─── Settings tab tree ────────────────────────────────────────────────────────
+.settings-tab-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background 0.15s;
+  min-height: 2.25rem;
+
+  i:first-child {
+    font-size: 0.95rem;
+    width: 1.15rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  span { flex: 1; text-align: left; }
+
+  &:hover { background: var(--surface-hover); }
+
+  &.expanded {
+    color: var(--primary-color);
+  }
+}
+
+.tab-chevron {
+  font-size: 0.65rem !important;
+  width: auto !important;
+  flex-shrink: 0;
+  color: var(--text-secondary-color);
+  transition: transform 0.18s ease;
+
+  &.rotated { transform: rotate(90deg); }
+}
+
+.settings-section-item {
+  display: block;
+  padding: 0.35rem 0.6rem 0.35rem 2.4rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+
+  &:hover { background: var(--surface-hover); }
+
+  &.settings-section-active {
+    color: var(--primary-color);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+}
+
+// ─── Animations ───────────────────────────────────────────────────────────────
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1.5s linear infinite; }
+
+@keyframes pulsate {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.25); opacity: 0.8; }
+}
+.pulsating { animation: pulsate 1.5s infinite ease-in-out; }

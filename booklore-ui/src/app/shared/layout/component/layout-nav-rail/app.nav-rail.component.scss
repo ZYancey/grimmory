@@ -1,0 +1,276 @@
+// ─── Variables ────────────────────────────────────────────────────────────────
+$rail-width: 220px;
+$rail-collapsed-width: 56px;
+$transition: 0.2s ease;
+$item-height: 2.25rem;
+$item-radius: 8px;
+
+// ─── Rail container ───────────────────────────────────────────────────────────
+// No overflow here — allows the search dropdown to escape without clipping.
+.nav-rail {
+  display: flex;
+  flex-direction: column;
+  width: $rail-width;
+  min-width: $rail-width;
+  height: 100dvh;
+  background-color: var(--card-background);
+  border-right: 1px solid var(--p-content-border-color);
+  transition: width $transition, min-width $transition;
+  padding: 0.6rem 0.4rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  &.collapsed {
+    width: $rail-collapsed-width;
+    min-width: $rail-collapsed-width;
+
+    .rail-logo-full  { display: none; }
+    .rail-label      { display: none; }
+    .rail-chevron    { display: none; }
+    .rail-badge      { display: none; }
+    .rail-search     { display: none; }
+    .rail-icon-row   { display: none; }
+
+    .rail-logo { justify-content: center; padding: 0.5rem 0; }
+
+    .rail-item {
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .rail-user-row {
+      flex-direction: column;
+      .rail-user-profile { justify-content: center; }
+    }
+  }
+}
+
+// ─── Logo ─────────────────────────────────────────────────────────────────────
+.rail-logo {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.5rem 0.6rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  .rail-logo-text  { color: var(--primary-color); }
+  .rail-logo-full  { color: var(--text-color); }
+}
+
+// ─── Search ───────────────────────────────────────────────────────────────────
+// Must NOT have overflow so the dropdown escapes the rail container.
+.rail-search {
+  padding: 0 0.1rem 0.4rem;
+  flex-shrink: 0;
+  min-width: 0;
+
+  &.hidden { display: none; }
+
+  // Constrain the inner component to available width
+  app-book-searcher { display: block; width: 100%; }
+}
+
+// ─── Nav (scrolls independently) ──────────────────────────────────────────────
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: visible;
+  min-height: 0;
+}
+
+// ─── Shared rail item ─────────────────────────────────────────────────────────
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: $item-radius;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-family: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background $transition, color $transition;
+  min-height: $item-height;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  i {
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 1.2rem;
+    text-align: center;
+  }
+
+  &:hover { background: var(--surface-hover); }
+
+  &.rail-item-active {
+    color: var(--primary-color);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+
+  &.rail-item-panel-active {
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+}
+
+.rail-label {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-chevron {
+  font-size: 0.65rem !important;
+  width: auto !important;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+  &.rotated { transform: rotate(90deg); }
+}
+
+.rail-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  padding: 0.05rem 0.3rem;
+  background: var(--p-surface-200);
+  border-radius: 999px;
+  color: var(--text-secondary-color);
+  flex-shrink: 0;
+}
+
+.rail-divider {
+  height: 1px;
+  background: var(--p-content-border-color);
+  margin: 0.35rem 0.2rem;
+  flex-shrink: 0;
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+.rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+// ─── Icon row (Notifications / Language / Theme) ──────────────────────────────
+.rail-icon-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  padding: 0.2rem 0;
+
+  &.hidden { display: none; }
+}
+
+.rail-icon-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.rail-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: $item-height;
+  border-radius: $item-radius;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: background $transition;
+
+  i { font-size: 1rem; }
+
+  &:hover { background: var(--surface-hover); }
+}
+
+.config-item {
+  background-color: var(--primary-color) !important;
+  color: var(--primary-contrast-color) !important;
+  i { color: var(--primary-contrast-color) !important; }
+  &:hover { filter: brightness(1.1); }
+}
+
+.rail-icon-badge {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+// ─── Profile + Logout row ─────────────────────────────────────────────────────
+.rail-user-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+}
+
+// Profile takes remaining space
+.rail-user-profile {
+  flex: 1;
+  min-width: 0;
+}
+
+// Logout is fixed-width, icon-only
+.rail-logout-icon {
+  flex-shrink: 0;
+  width: $item-height;
+  min-width: $item-height;
+  padding: 0.45rem;
+  justify-content: center;
+
+  &:hover {
+    background: color-mix(in srgb, crimson 12%, transparent);
+    color: crimson;
+  }
+}
+
+// ─── Collapse btn ─────────────────────────────────────────────────────────────
+.rail-collapse-btn {
+  color: var(--text-secondary-color);
+}
+
+// ─── Stats icon ───────────────────────────────────────────────────────────────
+.rail-chart-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+// ─── Animations ───────────────────────────────────────────────────────────────
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1.5s linear infinite; }
+
+@keyframes pulsate {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.25); opacity: 0.8; }
+}
+.pulsating { animation: pulsate 1.5s infinite ease-in-out; }

@@ -10,12 +10,18 @@
     "profile": "Profile",
     "logout": "Logout",
     "language": "Language",
+    "theme": "Theme",
+    "notifications": "Notifications",
+    "preferences": "Preferences",
+    "collapse": "Collapse",
+    "expand": "Expand",
     "supportGrimmory": "Support Grimmory",
     "notificationAriaLabel": "Unified Notification Icon",
     "createLibrary": "Create Library",
     "stats": "Stats",
     "libraryStats": "Library Stats",
-    "readingStats": "Reading Stats"
+    "readingStats": "Reading Stats",
+    "tools": "Tools"
   },
   "menu": {
     "home": "Home",

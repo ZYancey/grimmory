@@ -1,0 +1,155 @@
+@if (activePanelId(); as panelId) {
+  <ng-container *transloco="let t; prefix: 'layout'">
+  <div class="nav-panel">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <div class="panel-header">
+      <span class="panel-title">{{ panelTitle() }}</span>
+      <div class="panel-header-actions">
+        @if (panelId === 'libraries') {
+          <button class="panel-icon-btn"
+                  (click)="openLibraryCreateDialog()"
+                  [title]="t('topbar.createNewLibrary')">
+            <i class="pi pi-plus"></i>
+          </button>
+        }
+        <button class="panel-icon-btn" (click)="closePanel()" title="Close">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Libraries panel ─────────────────────────────────── -->
+    @if (panelId === 'libraries') {
+      <ul class="panel-menu layout-menu">
+        @for (item of libraryItems(); track item.label; let i = $index) {
+          <li app-menuitem [item]="item" [index]="i" [root]="true" menuKey="libraries"></li>
+        }
+        @if (libraryItems().length === 0) {
+          <li class="panel-empty">
+            <i class="pi pi-building-columns"></i>
+            <span>No libraries yet</span>
+          </li>
+        }
+      </ul>
+    }
+
+    <!-- ── Shelves + Magic Shelves panel ───────────────────── -->
+    @if (panelId === 'shelves') {
+      <ul class="panel-menu layout-menu">
+
+        <li class="panel-section-label">{{ t('menu.shelves') }}</li>
+
+        @for (item of shelfItems(); track item.label; let i = $index) {
+          <li app-menuitem [item]="item" [index]="i" [root]="true" menuKey="shelves"></li>
+        }
+        @if (shelfItems().length === 0) {
+          <li class="panel-empty">
+            <i class="pi pi-bookmark"></i>
+            <span>No shelves yet</span>
+          </li>
+        }
+
+        @if (magicShelfItems().length > 0) {
+          <li class="panel-section-label panel-section-label--spaced">{{ t('menu.magicShelves') }}</li>
+          @for (item of magicShelfItems(); track item.label; let i = $index) {
+            <li app-menuitem [item]="item" [index]="i" [root]="true" menuKey="magic-shelves"></li>
+          }
+        }
+
+      </ul>
+    }
+
+    <!-- ── Settings panel ──────────────────────────────────── -->
+    @if (panelId === 'settings') {
+      <div class="settings-panel-content">
+
+        <!-- Library tools (Bookdrop / Stats / Metadata) -->
+        @if (user(); as currentUser) {
+          @if (currentUser.permissions?.canAccessBookdrop ||
+               currentUser.permissions?.canManageLibrary ||
+               currentUser.permissions?.canAccessLibraryStats ||
+               currentUser.permissions?.canAccessUserStats ||
+               currentUser.permissions?.admin) {
+
+            <div class="settings-group">
+              <span class="settings-group-label">{{ t('topbar.tools') }}</span>
+
+              @if (currentUser.permissions?.canAccessBookdrop || currentUser.permissions?.admin) {
+                <a class="settings-action-item" routerLink="/bookdrop" routerLinkActive="settings-section-active">
+                  <i class="pi pi-inbox"></i>
+                  <span>{{ t('topbar.bookdrop') }}</span>
+                </a>
+              }
+
+              @if (hasStatsAccess) {
+                <button class="settings-action-item" (click)="handleStatsClick($event)">
+                  <svg style="width:1rem;height:1rem;flex-shrink:0" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="13" width="4" height="9" rx="1" fill="#ef4444"/>
+                    <rect x="7.5" y="3" width="4" height="19" rx="1" fill="#f59e0b"/>
+                    <rect x="13" y="9" width="4" height="13" rx="1" fill="#3b82f6"/>
+                    <rect x="18.5" y="5" width="4" height="17" rx="1" fill="#10b981"/>
+                  </svg>
+                  <span>{{ t('topbar.stats') }}</span>
+                </button>
+                <p-menu #statsMenu [model]="statsMenuItems" [popup]="true" appendTo="body"/>
+              }
+
+              @if (currentUser.permissions?.canManageLibrary || currentUser.permissions?.admin) {
+                <a class="settings-action-item" routerLink="/metadata-manager" routerLinkActive="settings-section-active">
+                  <i class="pi pi-database"></i>
+                  <span>{{ t('topbar.metadataManager') }}</span>
+                </a>
+              }
+
+            </div>
+
+            <div class="settings-divider"></div>
+          }
+        }
+
+        <!-- Settings sub-navigation -->
+        <div class="settings-group">
+          <span class="settings-group-label">{{ t('topbar.settings') }}</span>
+
+          @for (tab of settingsTree; track tab.tab) {
+            <button class="settings-tab-header"
+                    [class.expanded]="isTabExpanded(tab.tab)"
+                    (click)="toggleTab(tab.tab)">
+              <i [class]="tab.icon"></i>
+              <span>{{ tab.label }}</span>
+              <i class="pi pi-chevron-right tab-chevron"
+                 [class.rotated]="isTabExpanded(tab.tab)"></i>
+            </button>
+
+            @if (isTabExpanded(tab.tab)) {
+              @for (section of tab.sections; track section.section) {
+                <a class="settings-section-item"
+                   routerLink="/settings"
+                   [queryParams]="{ tab: tab.tab, section: section.section }"
+                   routerLinkActive="settings-section-active"
+                   [routerLinkActiveOptions]="{ queryParams: 'subset' }">
+                  {{ section.label }}
+                </a>
+              }
+            }
+          }
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <!-- Documentation -->
+        <a class="settings-action-item"
+           href="https://grimmory.org/docs/getting-started"
+           target="_blank"
+           rel="noopener noreferrer">
+          <i class="pi pi-info-circle"></i>
+          <span>{{ t('topbar.documentation') }}</span>
+        </a>
+
+      </div>
+    }
+
+  </div>
+  </ng-container>
+}

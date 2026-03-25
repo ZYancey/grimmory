@@ -1,0 +1,237 @@
+<ng-container *transloco="let t; prefix: 'layout'">
+<div class="nav-rail" [class.collapsed]="collapsed()">
+
+  <!-- ── Logo ─────────────────────────────────────────────── -->
+  <a class="rail-logo" routerLink="">
+    <span class="rail-logo-text">G</span>
+    <span class="rail-logo-full">rimmory</span>
+  </a>
+
+  <!-- ── Search ────────────────────────────────────────────── -->
+  <div class="rail-search" [class.hidden]="collapsed()">
+    <app-book-searcher></app-book-searcher>
+  </div>
+
+  <!-- ── Scrollable nav ────────────────────────────────────── -->
+  <nav class="rail-nav">
+
+    <a class="rail-item"
+       routerLink="/dashboard"
+       routerLinkActive="rail-item-active"
+       [pTooltip]="collapsed() ? t('menu.dashboard') : ''"
+       tooltipPosition="right">
+      <i class="pi pi-home"></i>
+      <span class="rail-label">{{ t('menu.dashboard') }}</span>
+    </a>
+
+    <a class="rail-item"
+       routerLink="/all-books"
+       routerLinkActive="rail-item-active"
+       [pTooltip]="collapsed() ? t('menu.allBooks') : ''"
+       tooltipPosition="right">
+      <i class="pi pi-book"></i>
+      <span class="rail-label">{{ t('menu.allBooks') }}</span>
+      @if (totalBookCount() > 0) {
+        <span class="rail-badge">{{ totalBookCount() }}</span>
+      }
+    </a>
+
+    <a class="rail-item"
+       routerLink="/series"
+       routerLinkActive="rail-item-active"
+       [pTooltip]="collapsed() ? t('menu.series') : ''"
+       tooltipPosition="right">
+      <i class="pi pi-objects-column"></i>
+      <span class="rail-label">{{ t('menu.series') }}</span>
+    </a>
+
+    <a class="rail-item"
+       routerLink="/authors"
+       routerLinkActive="rail-item-active"
+       [pTooltip]="collapsed() ? t('menu.authors') : ''"
+       tooltipPosition="right">
+      <i class="pi pi-users"></i>
+      <span class="rail-label">{{ t('menu.authors') }}</span>
+    </a>
+
+    <a class="rail-item"
+       routerLink="/notebook"
+       routerLinkActive="rail-item-active"
+       [pTooltip]="collapsed() ? t('menu.notebook') : ''"
+       tooltipPosition="right">
+      <i class="pi pi-pencil"></i>
+      <span class="rail-label">{{ t('menu.notebook') }}</span>
+    </a>
+
+    <div class="rail-divider"></div>
+
+    <!-- Libraries panel trigger -->
+    <button class="rail-item"
+            [class.rail-item-panel-active]="activePanelId() === 'libraries'"
+            (click)="togglePanel('libraries')"
+            [pTooltip]="collapsed() ? t('menu.libraries') : ''"
+            tooltipPosition="right">
+      <i class="pi pi-building-columns"></i>
+      <span class="rail-label">{{ t('menu.libraries') }}</span>
+      <i class="pi pi-chevron-right rail-chevron"
+         [class.rotated]="activePanelId() === 'libraries'"></i>
+    </button>
+
+    <!-- Shelves panel trigger (includes magic shelves) -->
+    <button class="rail-item"
+            [class.rail-item-panel-active]="activePanelId() === 'shelves'"
+            (click)="togglePanel('shelves')"
+            [pTooltip]="collapsed() ? t('menu.shelves') : ''"
+            tooltipPosition="right">
+      <i class="pi pi-bookmark"></i>
+      <span class="rail-label">{{ t('menu.shelves') }}</span>
+      <i class="pi pi-chevron-right rail-chevron"
+         [class.rotated]="activePanelId() === 'shelves'"></i>
+    </button>
+
+  </nav>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <div class="rail-footer">
+
+    <!-- Quick-action icon row: Notifications, Language, Theme -->
+    <div class="rail-icon-row" [class.hidden]="collapsed()">
+
+      <!-- Notifications -->
+      <div class="rail-icon-wrap">
+        <button class="rail-icon-btn"
+                (click)="notificationPopover.toggle($event)"
+                [pTooltip]="t('topbar.notificationAriaLabel')"
+                tooltipPosition="right">
+          <i class="pi"
+             [ngClass]="notificationIconClass"
+             [ngStyle]="{ color: notificationIconColor }"
+             [class.pulsating]="iconPulsating"></i>
+        </button>
+        @if (shouldShowNotificationBadge) {
+          <span class="rail-icon-badge">{{ completedTaskCount }}</span>
+        }
+        <p-popover #notificationPopover appendTo="body">
+          <app-unified-notification-popover-component></app-unified-notification-popover-component>
+        </p-popover>
+      </div>
+
+      <!-- Language -->
+      <div class="rail-icon-wrap">
+        <button class="rail-icon-btn"
+                (click)="langMenu.toggle($event)"
+                [pTooltip]="t('topbar.language')"
+                tooltipPosition="right">
+          <i class="pi pi-language"></i>
+        </button>
+        <p-menu #langMenu [model]="langMenuItems" [popup]="true" appendTo="body"/>
+      </div>
+
+      <!-- Theme -->
+      <div class="rail-icon-wrap">
+        <button class="rail-icon-btn config-item"
+                pStyleClass="@next"
+                [hideOnOutsideClick]="true"
+                enterActiveClass="animate-scalein"
+                enterFromClass="hidden"
+                leaveActiveClass="animate-fadeout"
+                leaveToClass="hidden"
+                [pTooltip]="t('topbar.theme')"
+                tooltipPosition="right">
+          <i class="pi pi-palette"></i>
+        </button>
+        <app-theme-configurator></app-theme-configurator>
+      </div>
+
+    </div>
+
+    <!-- Collapsed: individual icon items for notifications/language/theme -->
+    @if (collapsed()) {
+      <div class="rail-icon-wrap">
+        <button class="rail-item"
+                (click)="notificationPopover2.toggle($event)"
+                [pTooltip]="t('topbar.notificationAriaLabel')"
+                tooltipPosition="right">
+          <i class="pi"
+             [ngClass]="notificationIconClass"
+             [ngStyle]="{ color: notificationIconColor }"
+             [class.pulsating]="iconPulsating"></i>
+        </button>
+        <p-popover #notificationPopover2 appendTo="body">
+          <app-unified-notification-popover-component></app-unified-notification-popover-component>
+        </p-popover>
+      </div>
+      <div class="rail-icon-wrap">
+        <button class="rail-item"
+                (click)="langMenuCollapsed.toggle($event)"
+                [pTooltip]="t('topbar.language')"
+                tooltipPosition="right">
+          <i class="pi pi-language"></i>
+        </button>
+        <p-menu #langMenuCollapsed [model]="langMenuItems" [popup]="true" appendTo="body"/>
+      </div>
+      <div class="rail-icon-wrap">
+        <button class="rail-item config-item"
+                pStyleClass="@next"
+                [hideOnOutsideClick]="true"
+                enterActiveClass="animate-scalein"
+                enterFromClass="hidden"
+                leaveActiveClass="animate-fadeout"
+                leaveToClass="hidden"
+                [pTooltip]="t('topbar.theme')"
+                tooltipPosition="right">
+          <i class="pi pi-palette"></i>
+        </button>
+        <app-theme-configurator></app-theme-configurator>
+      </div>
+    }
+
+    <!-- Settings panel trigger -->
+    <button class="rail-item"
+            [class.rail-item-panel-active]="activePanelId() === 'settings'"
+            (click)="togglePanel('settings')"
+            [pTooltip]="collapsed() ? t('topbar.settings') : ''"
+            tooltipPosition="right">
+      <i class="pi pi-cog"></i>
+      <span class="rail-label">{{ t('topbar.settings') }}</span>
+      <i class="pi pi-chevron-right rail-chevron"
+         [class.rotated]="activePanelId() === 'settings'"></i>
+    </button>
+
+    <div class="rail-divider"></div>
+
+    <!-- Profile + Logout row -->
+    <div class="rail-user-row">
+      @if (user(); as currentUser) {
+        @if (!currentUser.permissions?.demoUser) {
+          <button class="rail-item rail-user-profile"
+                  (click)="openUserProfileDialog()"
+                  [pTooltip]="collapsed() ? t('topbar.profile') : ''"
+                  tooltipPosition="right">
+            <i class="pi pi-user"></i>
+            <span class="rail-label">{{ t('topbar.profile') }}</span>
+          </button>
+        }
+      }
+      <button class="rail-item rail-logout-icon"
+              (click)="logout()"
+              [pTooltip]="t('topbar.logout')"
+              tooltipPosition="right">
+        <i class="pi pi-sign-out"></i>
+      </button>
+    </div>
+
+    <div class="rail-divider"></div>
+
+    <!-- Collapse toggle -->
+    <button class="rail-item rail-collapse-btn"
+            (click)="toggleRail()"
+            [pTooltip]="collapsed() ? t('topbar.expand') : ''"
+            tooltipPosition="right">
+      <i class="pi" [class.pi-chevron-left]="!collapsed()" [class.pi-chevron-right]="collapsed()"></i>
+      <span class="rail-label">{{ t('topbar.collapse') }}</span>
+    </button>
+
+  </div>
+</div>
+</ng-container>

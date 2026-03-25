@@ -4,33 +4,23 @@
   border: 1px solid var(--p-content-border-color);
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 6rem);
+  min-height: calc(100dvh - 2.5rem);
 }
 
-// Remove the empty panel area PrimeNG renders below the tab strip
-:host ::ng-deep .settings-tabs-header .p-tabpanels {
+// Nav panel redesign: top tabs and inner sidebar nav are handled by the
+// left rail panel — hide them so only the content body shows.
+.settings-tabs-header {
   display: none;
 }
 
-// Tighten the tab strip bottom border so it flows into the sidebar layout
-:host ::ng-deep .settings-tabs-header .p-tabs {
-  border-radius: 0;
+.settings-sidebar-nav {
+  display: none;
 }
 
 .settings-layout {
   display: flex;
   flex: 1;
   min-height: 0;
-}
-
-.settings-sidebar-nav {
-  width: 190px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--p-content-border-color);
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
 .settings-nav-item {

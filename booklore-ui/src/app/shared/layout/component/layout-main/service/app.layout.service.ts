@@ -1,6 +1,8 @@
 import {Injectable, effect, signal} from '@angular/core';
 import {Subject} from 'rxjs';
 
+export type NavPanelId = 'libraries' | 'shelves' | 'settings';
+
 export interface AppConfig {
   inputStyle: string;
   colorScheme: string;
@@ -42,6 +44,25 @@ export class LayoutService {
     staticMenuMobileActive: false,
     menuHoverActive: false,
   };
+
+  railCollapsed = signal<boolean>(
+    localStorage.getItem('railCollapsed') === 'true'
+  );
+
+  activePanelId = signal<NavPanelId | null>(null);
+
+  toggleRail(): void {
+    this.railCollapsed.update(v => !v);
+    localStorage.setItem('railCollapsed', String(this.railCollapsed()));
+  }
+
+  togglePanel(id: NavPanelId): void {
+    this.activePanelId.update(current => (current === id ? null : id));
+  }
+
+  closePanel(): void {
+    this.activePanelId.set(null);
+  }
 
   private configUpdate = new Subject<AppConfig>();
   private overlayOpen = new Subject<unknown>();
