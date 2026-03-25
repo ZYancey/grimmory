@@ -67,7 +67,6 @@
 
     <!-- Libraries accordion -->
     <button class="rail-item"
-            [class.rail-item-panel-active]="librariesExpanded()"
             (click)="librariesExpanded.update(v => !v)"
             [pTooltip]="collapsed() ? t('menu.libraries') : ''"
             tooltipPosition="right">
@@ -101,7 +100,6 @@
 
     <!-- Shelves accordion -->
     <button class="rail-item"
-            [class.rail-item-panel-active]="shelvesExpanded()"
             (click)="shelvesExpanded.update(v => !v)"
             [pTooltip]="collapsed() ? t('menu.shelves') : ''"
             tooltipPosition="right">

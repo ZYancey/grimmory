@@ -69,8 +69,13 @@ $item-radius: 8px;
 
   &.hidden { display: none; }
 
-  // Constrain the inner component to available width
+  // Constrain the inner component to available width and reset topbar-era margins
   app-book-searcher { display: block; width: 100%; }
+
+  ::ng-deep .book-searcher-container {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+  }
 }
 
 // ─── Nav (scrolls independently) ──────────────────────────────────────────────
