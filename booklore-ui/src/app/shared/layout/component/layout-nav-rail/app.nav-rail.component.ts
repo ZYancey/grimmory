@@ -4,6 +4,7 @@ import {
   effect,
   inject,
   OnDestroy,
+  signal,
   ViewChild,
 } from '@angular/core';
 import {RouterLink, RouterLinkActive} from '@angular/router';
@@ -17,10 +18,13 @@ import {StyleClass} from 'primeng/styleclass';
 import {TooltipModule} from 'primeng/tooltip';
 import {TranslocoDirective, TranslocoService} from '@jsverse/transloco';
 
-import {LayoutService, NavPanelId} from '../layout-main/service/app.layout.service';
+import {LayoutService} from '../layout-main/service/app.layout.service';
 import {AuthService} from '../../../service/auth.service';
 import {UserService} from '../../../../features/settings/user-management/user.service';
 import {BookService} from '../../../../features/book/service/book.service';
+import {LibraryService} from '../../../../features/book/service/library.service';
+import {ShelfService} from '../../../../features/book/service/shelf.service';
+import {MagicShelfService} from '../../../../features/magic-shelf/service/magic-shelf.service';
 import {NotificationEventService} from '../../../websocket/notification-event.service';
 import {MetadataProgressService} from '../../../service/metadata-progress.service';
 import {BookdropFileService} from '../../../../features/bookdrop/service/bookdrop-file.service';
@@ -58,9 +62,11 @@ export class AppNavRailComponent implements OnDestroy {
   protected readonly userService = inject(UserService);
   protected readonly user = this.userService.currentUser;
   protected readonly bookService = inject(BookService);
+  protected readonly libraryService = inject(LibraryService);
+  protected readonly shelfService = inject(ShelfService);
+  protected readonly magicShelfService = inject(MagicShelfService);
 
   protected readonly collapsed = this.layoutService.railCollapsed;
-  protected readonly activePanelId = this.layoutService.activePanelId;
 
   @ViewChild('statsMenu') statsMenu: Menu | undefined;
 
@@ -72,6 +78,15 @@ export class AppNavRailComponent implements OnDestroy {
   completedTaskCount = 0;
   showPulse = false;
   hasPendingBookdropFiles = false;
+
+  // ── Accordion state ───────────────────────────────────────────────────────
+  librariesExpanded = signal(false);
+  shelvesExpanded = signal(false);
+
+  readonly libraries = computed(() => this.libraryService.libraries());
+  readonly shelves = computed(() => this.shelfService.shelves());
+  readonly magicShelves = computed(() => this.magicShelfService.shelves());
+  readonly totalBookCount = computed(() => this.bookService.books().length);
 
   private latestTasks: Record<string, MetadataBatchProgressNotification> = {};
   private latestHasPendingFiles = false;
@@ -85,8 +100,6 @@ export class AppNavRailComponent implements OnDestroy {
   private readonly metadataProgressService = inject(MetadataProgressService);
   private readonly bookdropFileService = inject(BookdropFileService);
   private readonly dialogLauncher = inject(DialogLauncherService);
-
-  readonly totalBookCount = computed(() => this.bookService.books().length);
 
   constructor() {
     this.activeLangValue = this.translocoService.getActiveLang();
@@ -135,9 +148,21 @@ export class AppNavRailComponent implements OnDestroy {
   }
 
   toggleRail(): void { this.layoutService.toggleRail(); }
-  togglePanel(id: NavPanelId): void { this.layoutService.togglePanel(id); }
   openUserProfileDialog(): void { this.dialogLauncher.openUserProfileDialog(); }
   logout(): void { this.authService.logout(); }
+  openSettings(): void { this.layoutService.openSettings(); }
+  openLibraryCreateDialog(event: Event): void {
+    event.stopPropagation();
+    this.dialogLauncher.openLibraryCreateDialog();
+  }
+  openShelfCreateDialog(event: Event): void {
+    event.stopPropagation();
+    this.dialogLauncher.openShelfCreateDialog();
+  }
+  openMagicShelfCreateDialog(event: Event): void {
+    event.stopPropagation();
+    this.dialogLauncher.openMagicShelfCreateDialog();
+  }
 
   switchLanguage(lang: string): void {
     if (lang === this.activeLangValue) return;

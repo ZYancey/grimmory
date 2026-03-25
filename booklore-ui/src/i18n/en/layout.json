@@ -2,6 +2,7 @@
   "topbar": {
     "bookdrop": "Bookdrop",
     "createNewLibrary": "Create New Library",
+    "createNewShelf": "Create New Shelf",
     "uploadBook": "Upload Book",
     "charts": "Charts",
     "metadataManager": "Metadata Manager",
@@ -30,6 +31,7 @@
     "libraries": "Libraries",
     "shelves": "Shelves",
     "magicShelves": "Magic Shelves",
+    "noMagicShelves": "No magic shelves yet",
     "unshelved": "Unshelved",
     "series": "Series",
     "authors": "Authors",

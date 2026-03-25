@@ -65,29 +65,86 @@
 
     <div class="rail-divider"></div>
 
-    <!-- Libraries panel trigger -->
+    <!-- Libraries accordion -->
     <button class="rail-item"
-            [class.rail-item-panel-active]="activePanelId() === 'libraries'"
-            (click)="togglePanel('libraries')"
+            [class.rail-item-panel-active]="librariesExpanded()"
+            (click)="librariesExpanded.update(v => !v)"
             [pTooltip]="collapsed() ? t('menu.libraries') : ''"
             tooltipPosition="right">
       <i class="pi pi-building-columns"></i>
       <span class="rail-label">{{ t('menu.libraries') }}</span>
+      @if (!collapsed()) {
+        <button class="rail-accordion-add"
+                (click)="openLibraryCreateDialog($event)"
+                [title]="t('topbar.createNewLibrary')">
+          <i class="pi pi-plus"></i>
+        </button>
+      }
       <i class="pi pi-chevron-right rail-chevron"
-         [class.rotated]="activePanelId() === 'libraries'"></i>
+         [class.rotated]="librariesExpanded()"></i>
     </button>
 
-    <!-- Shelves panel trigger (includes magic shelves) -->
+    @if (librariesExpanded() && !collapsed()) {
+      @if (libraries().length === 0) {
+        <span class="rail-sub-empty">No libraries</span>
+      }
+      @for (lib of libraries(); track lib.id) {
+        <a class="rail-item rail-sub-item"
+           [routerLink]="['/library', lib.id, 'books']"
+           routerLinkActive="rail-item-active"
+           tooltipPosition="right">
+          <i class="pi pi-building-columns rail-sub-icon"></i>
+          <span class="rail-label">{{ lib.name }}</span>
+        </a>
+      }
+    }
+
+    <!-- Shelves accordion -->
     <button class="rail-item"
-            [class.rail-item-panel-active]="activePanelId() === 'shelves'"
-            (click)="togglePanel('shelves')"
+            [class.rail-item-panel-active]="shelvesExpanded()"
+            (click)="shelvesExpanded.update(v => !v)"
             [pTooltip]="collapsed() ? t('menu.shelves') : ''"
             tooltipPosition="right">
       <i class="pi pi-bookmark"></i>
       <span class="rail-label">{{ t('menu.shelves') }}</span>
+      @if (!collapsed()) {
+        <button class="rail-accordion-add"
+                (click)="openShelfCreateDialog($event)"
+                [title]="t('topbar.createNewShelf')">
+          <i class="pi pi-plus"></i>
+        </button>
+      }
       <i class="pi pi-chevron-right rail-chevron"
-         [class.rotated]="activePanelId() === 'shelves'"></i>
+         [class.rotated]="shelvesExpanded()"></i>
     </button>
+
+    @if (shelvesExpanded() && !collapsed()) {
+      <a class="rail-item rail-sub-item"
+         routerLink="/unshelved-books"
+         routerLinkActive="rail-item-active">
+        <i class="pi pi-inbox rail-sub-icon"></i>
+        <span class="rail-label">{{ t('menu.unshelved') }}</span>
+      </a>
+      @for (shelf of shelves(); track shelf.id) {
+        <a class="rail-item rail-sub-item"
+           [routerLink]="['/shelf', shelf.id, 'books']"
+           routerLinkActive="rail-item-active">
+          <i class="pi pi-bookmark rail-sub-icon"></i>
+          <span class="rail-label">{{ shelf.name }}</span>
+        </a>
+      }
+      @if (magicShelves().length > 0) {
+        <span class="rail-sub-label">{{ t('menu.magicShelves') }}</span>
+        @for (ms of magicShelves(); track ms.id) {
+          <a class="rail-item rail-sub-item"
+             [routerLink]="['/magic-shelf', ms.id, 'books']"
+             routerLinkActive="rail-item-active">
+            <i class="pi pi-sparkles rail-sub-icon"></i>
+            <span class="rail-label">{{ ms.name }}</span>
+          </a>
+        }
+      }
+    }
 
   </nav>
 
@@ -186,16 +243,13 @@
       </div>
     }
 
-    <!-- Settings panel trigger -->
+    <!-- Settings (opens overlay modal) -->
     <button class="rail-item"
-            [class.rail-item-panel-active]="activePanelId() === 'settings'"
-            (click)="togglePanel('settings')"
+            (click)="openSettings()"
             [pTooltip]="collapsed() ? t('topbar.settings') : ''"
             tooltipPosition="right">
       <i class="pi pi-cog"></i>
       <span class="rail-label">{{ t('topbar.settings') }}</span>
-      <i class="pi pi-chevron-right rail-chevron"
-         [class.rotated]="activePanelId() === 'settings'"></i>
     </button>
 
     <div class="rail-divider"></div>

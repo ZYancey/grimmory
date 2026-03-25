@@ -1,0 +1,107 @@
+@if (layoutService.settingsOpen()) {
+  <ng-container *transloco="let t; prefix: 'settings'">
+    @if (userService.currentUser(); as currentUser) {
+      <div class="settings-backdrop" (click)="close()">
+        <div class="settings-modal" (click)="$event.stopPropagation()">
+
+          <!-- ── Sidebar ─────────────────────────────────────── -->
+          <aside class="settings-modal-sidebar">
+            @for (group of settingsGroups(currentUser); track group.tab) {
+              <div class="settings-modal-group-header">{{ t('tabs.' + group.tabKey) }}</div>
+              @for (item of group.items; track item.section) {
+                <button class="settings-nav-item"
+                        [class.active]="activeTab() === group.tab && activeSection() === item.section"
+                        (click)="activateSection(group.tab, item)">
+                  <i class="pi {{ item.icon }}"></i>
+                  <span>{{ t('sections.' + item.labelKey) }}</span>
+                </button>
+              }
+            }
+          </aside>
+
+          <!-- ── Content ────────────────────────────────────── -->
+          <div class="settings-modal-content">
+            @switch (activeSection()) {
+
+              @case (SettingsSection.Display) {
+                <app-view-preferences-parent />
+              }
+              @case (SettingsSection.ReaderPrefs) {
+                <app-reader-preferences />
+              }
+              @case (SettingsSection.Appearance) {
+                <app-appearance-settings />
+              }
+              @case (SettingsSection.Providers) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-metadata-settings-component />
+                }
+              }
+              @case (SettingsSection.LibraryOverrides) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-library-metadata-settings-component />
+                }
+              }
+              @case (SettingsSection.FileNaming) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-file-naming-pattern />
+                }
+              }
+              @case (SettingsSection.Users) {
+                @if (currentUser.permissions.admin) {
+                  <app-user-management />
+                }
+              }
+              @case (SettingsSection.Authentication) {
+                @if (currentUser.permissions.admin) {
+                  <app-authentication-settings />
+                }
+              }
+              @case (SettingsSection.Email) {
+                <app-email-v2 />
+              }
+              @case (SettingsSection.Opds) {
+                <app-opds-settings />
+              }
+              @case (SettingsSection.Devices) {
+                <app-device-settings-component />
+              }
+              @case (SettingsSection.General) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
+                  <app-global-preferences />
+                }
+              }
+              @case (SettingsSection.Tasks) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
+                  <app-task-management />
+                }
+              }
+              @case (SettingsSection.AuditLog) {
+                @if (currentUser.permissions.admin) {
+                  <app-audit-logs />
+                }
+              }
+              @case (SettingsSection.ReadingStats) {
+                @if (currentUser.permissions.canAccessUserStats || currentUser.permissions.admin) {
+                  <app-user-stats />
+                }
+              }
+              @case (SettingsSection.LibraryStats) {
+                @if (currentUser.permissions.canAccessLibraryStats || currentUser.permissions.admin) {
+                  <app-library-stats />
+                }
+              }
+
+            }
+          </div>
+
+          <!-- ── Close button ───────────────────────────────── -->
+          <button class="settings-modal-close" (click)="close()" title="Close settings">
+            <i class="pi pi-times"></i>
+          </button>
+
+        </div>
+      </div>
+    }
+  </ng-container>
+}

@@ -50,6 +50,10 @@ export class LayoutService {
   );
 
   activePanelId = signal<NavPanelId | null>(null);
+  settingsOpen = signal<boolean>(false);
+
+  openSettings(): void { this.settingsOpen.set(true); }
+  closeSettings(): void { this.settingsOpen.set(false); }
 
   toggleRail(): void {
     this.railCollapsed.update(v => !v);

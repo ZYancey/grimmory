@@ -253,6 +253,58 @@ $item-radius: 8px;
   }
 }
 
+// ─── Accordion add button (+) ─────────────────────────────────────────────────
+.rail-accordion-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary-color);
+  padding: 0;
+  flex-shrink: 0;
+  transition: background $transition, color $transition;
+
+  i { font-size: 0.65rem !important; width: auto !important; }
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--primary-color);
+  }
+}
+
+// ─── Accordion sub-items ──────────────────────────────────────────────────────
+.rail-sub-item {
+  padding-left: 1.75rem !important;
+
+  .rail-sub-icon {
+    font-size: 0.8rem !important;
+    color: var(--text-secondary-color);
+    opacity: 0.7;
+  }
+}
+
+.rail-sub-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary-color);
+  padding: 0.5rem 0.55rem 0.15rem 1.75rem;
+}
+
+.rail-sub-empty {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-secondary-color);
+  padding: 0.3rem 0.55rem 0.3rem 1.75rem;
+}
+
 // ─── Collapse btn ─────────────────────────────────────────────────────────────
 .rail-collapse-btn {
   color: var(--text-secondary-color);

@@ -1,4 +1,5 @@
 import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {Location} from '@angular/common';
 import {Tab, TabList, Tabs} from 'primeng/tabs';
 import {User, UserService} from './user-management/user.service';
 import {GlobalPreferencesComponent} from './global-preferences/global-preferences.component';
@@ -61,6 +62,12 @@ export interface SidebarNavItem {
   navRoute?: string;
 }
 
+export interface SettingsGroup {
+  tab: SettingsTab;
+  tabKey: string;
+  items: SidebarNavItem[];
+}
+
 const TAB_DEFAULT_SECTION: Record<SettingsTab, SettingsSection> = {
   [SettingsTab.Reading]:      SettingsSection.Display,
   [SettingsTab.Metadata]:     SettingsSection.Providers,
@@ -99,6 +106,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
   protected userService = inject(UserService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private location = inject(Location);
   private pageTitle = inject(PageTitleService);
 
   private routeSub!: Subscription;
@@ -112,9 +120,8 @@ export class SettingsComponent implements OnInit, OnDestroy {
   private _activeTab: SettingsTab = SettingsTab.Reading;
   private _activeSection: SettingsSection = SettingsSection.Display;
 
-  get activeTab(): SettingsTab {
-    return this._activeTab;
-  }
+  get activeTab(): SettingsTab { return this._activeTab; }
+  get activeSection(): SettingsSection { return this._activeSection; }
 
   set activeTab(value: SettingsTab) {
     this._activeTab = value;
@@ -122,17 +129,87 @@ export class SettingsComponent implements OnInit, OnDestroy {
     this.syncRouteParams();
   }
 
-  get activeSection(): SettingsSection {
-    return this._activeSection;
+  settingsGroups(currentUser: User): SettingsGroup[] {
+    const p = currentUser.permissions;
+    const groups: SettingsGroup[] = [];
+
+    groups.push({
+      tab: SettingsTab.Reading,
+      tabKey: 'reading',
+      items: [
+        {section: SettingsSection.Display,     icon: 'pi-desktop',   labelKey: 'display'},
+        {section: SettingsSection.ReaderPrefs, icon: 'pi-book',      labelKey: 'readerPreferences'},
+        {section: SettingsSection.Appearance,  icon: 'pi-palette',   labelKey: 'appearance'},
+        ...(p.admin || p.canAccessUserStats
+          ? [{section: SettingsSection.ReadingStats, icon: 'pi-chart-bar', labelKey: 'readingStats', navRoute: '/reading-stats'}]
+          : []),
+      ],
+    });
+
+    if (p.admin || p.canManageMetadataConfig) {
+      groups.push({
+        tab: SettingsTab.Metadata,
+        tabKey: 'metadata',
+        items: [
+          {section: SettingsSection.Providers,        icon: 'pi-sliders-h', labelKey: 'providers'},
+          {section: SettingsSection.LibraryOverrides, icon: 'pi-database',  labelKey: 'libraryOverrides'},
+          {section: SettingsSection.FileNaming,       icon: 'pi-sitemap',   labelKey: 'fileNaming'},
+          ...(p.admin || p.canManageLibrary
+            ? [{section: SettingsSection.MetadataManager, icon: 'pi-sparkles', labelKey: 'metadataManager', navRoute: '/metadata-manager'}]
+            : []),
+        ],
+      });
+    }
+
+    if (p.admin) {
+      groups.push({
+        tab: SettingsTab.UsersAccess,
+        tabKey: 'usersAccess',
+        items: [
+          {section: SettingsSection.Users,          icon: 'pi-users', labelKey: 'users'},
+          {section: SettingsSection.Authentication, icon: 'pi-lock',  labelKey: 'authentication'},
+        ],
+      });
+    }
+
+    groups.push({
+      tab: SettingsTab.Integrations,
+      tabKey: 'integrations',
+      items: [
+        {section: SettingsSection.Email,   icon: 'pi-envelope', labelKey: 'email'},
+        {section: SettingsSection.Opds,    icon: 'pi-globe',    labelKey: 'opds'},
+        {section: SettingsSection.Devices, icon: 'pi-mobile',   labelKey: 'devices'},
+      ],
+    });
+
+    if (p.admin || p.canManageGlobalPreferences || p.canAccessTaskManager) {
+      groups.push({
+        tab: SettingsTab.System,
+        tabKey: 'system',
+        items: [
+          ...(p.admin || p.canManageGlobalPreferences ? [{section: SettingsSection.General,  icon: 'pi-cog',        labelKey: 'general'}]    : []),
+          ...(p.admin || p.canAccessTaskManager       ? [{section: SettingsSection.Tasks,    icon: 'pi-list-check', labelKey: 'tasks'}]      : []),
+          ...(p.admin                                 ? [{section: SettingsSection.AuditLog, icon: 'pi-history',    labelKey: 'auditLog'}]   : []),
+          ...(p.admin || p.canAccessLibraryStats      ? [{section: SettingsSection.LibraryStats, icon: 'pi-chart-line', labelKey: 'libraryStats', navRoute: '/library-stats'}] : []),
+        ],
+      });
+    }
+
+    return groups;
   }
 
-  handleSidebarClick(item: SidebarNavItem): void {
+  activateSection(tab: SettingsTab, item: SidebarNavItem): void {
     if (item.navRoute) {
       this.router.navigate([item.navRoute]);
     } else {
+      this._activeTab = tab;
       this._activeSection = item.section;
       this.syncRouteParams();
     }
+  }
+
+  closeSettings(): void {
+    this.location.back();
   }
 
   private syncRouteParams(): void {

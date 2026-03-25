@@ -1,11 +1,11 @@
 .tabpanels-responsive {
-  height: calc(100dvh - 9.7rem);
+  height: calc(100dvh - 5.8rem);
   overflow: auto;
 }
 
 @media (max-width: 768px) {
   .tabpanels-responsive {
-    height: calc(100dvh - 8.5rem);
+    height: calc(100dvh - 4.6rem);
   }
 }
 
@@ -159,7 +159,7 @@
 
 .books-virtual-scroller {
   width: 100%;
-  height: calc(100dvh - 22rem);
+  height: calc(100dvh - 18.1rem);
   box-sizing: border-box;
   overflow-y: auto;
 

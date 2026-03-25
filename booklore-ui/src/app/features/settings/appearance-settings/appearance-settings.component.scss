@@ -40,6 +40,7 @@ p.appearance-description {
 .appearance-swatches {
   @include settings.settings-section-body;
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-top: 0.75rem;

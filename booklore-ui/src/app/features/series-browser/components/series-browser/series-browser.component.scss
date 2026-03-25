@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(100dvh - 6.7rem);
+  height: calc(100dvh - 2.8rem);
 }
 
 // Browse Header
@@ -106,7 +106,7 @@
 // Virtual scroller and grid
 .virtual-scroller {
   width: 100%;
-  height: calc(100dvh - 12.5rem);
+  height: calc(100dvh - 8.6rem);
   padding: 1rem;
   box-sizing: border-box;
   overflow-y: auto;
@@ -124,7 +124,7 @@
   }
 
   @media (max-width: 768px) {
-    height: calc(100dvh - 13rem);
+    height: calc(100dvh - 9.1rem);
     padding: 0.5rem;
 
     &::-webkit-scrollbar {

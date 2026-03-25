@@ -4,10 +4,10 @@
 .main-container {
   @include settings.settings-page-container;
   overflow-y: hidden;
-  height: calc(100dvh - 5rem);
+  height: calc(100dvh - 1.1rem);
 
   @media (min-width: 768px) {
-    height: calc(100dvh - 5.6rem);
+    height: calc(100dvh - 1.7rem);
   }
 }
 

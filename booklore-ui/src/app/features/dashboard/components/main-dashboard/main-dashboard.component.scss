@@ -1,5 +1,5 @@
 .dashboard-container {
-  height: calc(100dvh - 6.7rem);
+  height: calc(100dvh - 2.8rem);
   overflow-y: auto;
   position: relative;
 
@@ -29,7 +29,7 @@
 
 @media (max-width: 768px) {
   .dashboard-container {
-    height: calc(100dvh - 5rem);
+    height: calc(100dvh - 1.1rem);
 
     &::-webkit-scrollbar {
       width: 8px;

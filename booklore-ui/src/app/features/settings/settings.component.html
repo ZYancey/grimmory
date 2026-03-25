@@ -1,132 +1,115 @@
 <ng-container *transloco="let t; prefix: 'settings'">
   @if (userService.currentUser(); as currentUser) {
     @if (currentUser) {
-      <div class="settings-wrapper">
+      <div class="settings-overlay">
+        <div class="settings-dialog">
 
-        <!-- Top-level tabs (5 tabs, no overflow) -->
-        <p-tabs [(value)]="activeTab" class="settings-tabs-header">
-          <p-tablist>
-            <p-tab [value]="SettingsTab.Reading">
-              <i class="pi pi-book"></i> {{ t('tabs.reading') }}
-            </p-tab>
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-              <p-tab [value]="SettingsTab.Metadata">
-                <i class="pi pi-sliders-h"></i> {{ t('tabs.metadata') }}
-              </p-tab>
+          <!-- ── Sidebar ───────────────────────────────────────── -->
+          <aside class="settings-dialog-sidebar">
+            @for (group of settingsGroups(currentUser); track group.tab) {
+              <div class="settings-dialog-group-header">{{ t('tabs.' + group.tabKey) }}</div>
+              @for (item of group.items; track item.section) {
+                <button class="settings-nav-item"
+                        [class.active]="activeTab === group.tab && activeSection === item.section && !item.navRoute"
+                        [class.nav-link]="!!item.navRoute"
+                        (click)="activateSection(group.tab, item)">
+                  <i class="pi {{ item.icon }}"></i>
+                  <span>{{ t('sections.' + item.labelKey) }}</span>
+                  @if (item.navRoute) {
+                    <i class="pi pi-arrow-right nav-link-arrow"></i>
+                  }
+                </button>
+              }
             }
-            @if (currentUser.permissions.admin) {
-              <p-tab [value]="SettingsTab.UsersAccess">
-                <i class="pi pi-users"></i> {{ t('tabs.usersAccess') }}
-              </p-tab>
-            }
-            <p-tab [value]="SettingsTab.Integrations">
-              <i class="pi pi-link"></i> {{ t('tabs.integrations') }}
-            </p-tab>
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences || currentUser.permissions.canAccessTaskManager) {
-              <p-tab [value]="SettingsTab.System">
-                <i class="pi pi-server"></i> {{ t('tabs.system') }}
-              </p-tab>
-            }
-          </p-tablist>
-        </p-tabs>
+          </aside>
 
-        <!-- Sidebar + content layout -->
-        <div class="settings-layout">
-          <nav class="settings-sidebar-nav">
-            @for (item of sidebarItems(currentUser); track item.section) {
-              <button
-                class="settings-nav-item"
-                [class.active]="activeSection === item.section && !item.navRoute"
-                [class.nav-link]="!!item.navRoute"
-                (click)="handleSidebarClick(item)">
-                <i class="pi {{ item.icon }}"></i>
-                <span>{{ t('sections.' + item.labelKey) }}</span>
-                @if (item.navRoute) {
-                  <i class="pi pi-arrow-right nav-link-arrow"></i>
+          <!-- ── Content ───────────────────────────────────────── -->
+          <div class="settings-dialog-content">
+            <div class="settings-section-body">
+              @switch (activeSection) {
+
+                @case (SettingsSection.Display) {
+                  <app-view-preferences-parent />
                 }
-              </button>
-            }
-          </nav>
 
-          <div class="settings-section-body">
-            @switch (activeSection) {
-
-              @case (SettingsSection.Display) {
-                <app-view-preferences-parent />
-              }
-
-              @case (SettingsSection.ReaderPrefs) {
-                <app-reader-preferences />
-              }
-
-              @case (SettingsSection.Appearance) {
-                <app-appearance-settings />
-              }
-
-              @case (SettingsSection.Providers) {
-                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-                  <app-metadata-settings-component />
+                @case (SettingsSection.ReaderPrefs) {
+                  <app-reader-preferences />
                 }
-              }
 
-              @case (SettingsSection.LibraryOverrides) {
-                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-                  <app-library-metadata-settings-component />
+                @case (SettingsSection.Appearance) {
+                  <app-appearance-settings />
                 }
-              }
 
-              @case (SettingsSection.FileNaming) {
-                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-                  <app-file-naming-pattern />
+                @case (SettingsSection.Providers) {
+                  @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                    <app-metadata-settings-component />
+                  }
                 }
-              }
 
-              @case (SettingsSection.Users) {
-                @if (currentUser.permissions.admin) {
-                  <app-user-management />
+                @case (SettingsSection.LibraryOverrides) {
+                  @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                    <app-library-metadata-settings-component />
+                  }
                 }
-              }
 
-              @case (SettingsSection.Authentication) {
-                @if (currentUser.permissions.admin) {
-                  <app-authentication-settings />
+                @case (SettingsSection.FileNaming) {
+                  @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                    <app-file-naming-pattern />
+                  }
                 }
-              }
 
-              @case (SettingsSection.Email) {
-                <app-email-v2 />
-              }
-
-              @case (SettingsSection.Opds) {
-                <app-opds-settings />
-              }
-
-              @case (SettingsSection.Devices) {
-                <app-device-settings-component />
-              }
-
-              @case (SettingsSection.General) {
-                @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
-                  <app-global-preferences />
+                @case (SettingsSection.Users) {
+                  @if (currentUser.permissions.admin) {
+                    <app-user-management />
+                  }
                 }
-              }
 
-              @case (SettingsSection.Tasks) {
-                @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
-                  <app-task-management />
+                @case (SettingsSection.Authentication) {
+                  @if (currentUser.permissions.admin) {
+                    <app-authentication-settings />
+                  }
                 }
-              }
 
-              @case (SettingsSection.AuditLog) {
-                @if (currentUser.permissions.admin) {
-                  <app-audit-logs />
+                @case (SettingsSection.Email) {
+                  <app-email-v2 />
                 }
-              }
 
-            }
+                @case (SettingsSection.Opds) {
+                  <app-opds-settings />
+                }
+
+                @case (SettingsSection.Devices) {
+                  <app-device-settings-component />
+                }
+
+                @case (SettingsSection.General) {
+                  @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
+                    <app-global-preferences />
+                  }
+                }
+
+                @case (SettingsSection.Tasks) {
+                  @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
+                    <app-task-management />
+                  }
+                }
+
+                @case (SettingsSection.AuditLog) {
+                  @if (currentUser.permissions.admin) {
+                    <app-audit-logs />
+                  }
+                }
+
+              }
+            </div>
           </div>
-        </div>
 
+          <!-- ── Close button ──────────────────────────────────── -->
+          <button class="settings-dialog-close" (click)="closeSettings()" title="Close settings">
+            <i class="pi pi-times"></i>
+          </button>
+
+        </div>
       </div>
     }
   }

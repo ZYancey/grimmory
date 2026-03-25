@@ -366,13 +366,13 @@
 // Virtual scroller and grid
 .virtual-scroller {
   width: 100%;
-  height: calc(100dvh - 10.9rem);
+  height: calc(100dvh - 7rem);
   padding: 1rem;
   box-sizing: border-box;
   overflow-y: auto;
 
   @media (max-width: 768px) {
-    height: calc(100dvh - 9rem);
+    height: calc(100dvh - 5.1rem);
   }
 }
 

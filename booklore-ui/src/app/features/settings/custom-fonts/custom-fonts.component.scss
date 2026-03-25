@@ -3,11 +3,11 @@
 .main-container {
   width: 100%;
   padding: 1rem;
-  height: calc(100dvh - 10.5rem);
+  height: calc(100dvh - 6.6rem);
   overflow-y: auto;
 
   @media (min-width: 768px) {
-    height: calc(100dvh - 11.65rem);
+    height: calc(100dvh - 7.75rem);
   }
 }
 

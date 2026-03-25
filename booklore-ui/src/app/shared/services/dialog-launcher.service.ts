@@ -105,6 +105,14 @@ export class DialogLauncherService {
     });
   }
 
+  openShelfCreateDialog(): DynamicDialogRef | null {
+    return this.openDialog(ShelfEditDialogComponent, {
+      showHeader: false,
+      styleClass: `${DialogSize.SM} ${DialogStyle.MINIMAL}`,
+      data: {},
+    });
+  }
+
   openShelfEditDialog(shelfId: number): DynamicDialogRef | null {
     return this.openDialog(ShelfEditDialogComponent, {
       showHeader: false,

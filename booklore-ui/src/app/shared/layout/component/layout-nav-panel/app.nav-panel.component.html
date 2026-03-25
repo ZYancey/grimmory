@@ -50,11 +50,14 @@
           </li>
         }
 
-        @if (magicShelfItems().length > 0) {
-          <li class="panel-section-label panel-section-label--spaced">{{ t('menu.magicShelves') }}</li>
-          @for (item of magicShelfItems(); track item.label; let i = $index) {
-            <li app-menuitem [item]="item" [index]="i" [root]="true" menuKey="magic-shelves"></li>
-          }
+        <li class="panel-section-label panel-section-label--spaced">{{ t('menu.magicShelves') }}</li>
+        @for (item of magicShelfItems(); track item.label; let i = $index) {
+          <li app-menuitem [item]="item" [index]="i" [root]="true" menuKey="magic-shelves"></li>
+        }
+        @if (magicShelfItems().length === 0) {
+          <li class="panel-empty panel-empty--small">
+            <span>{{ t('menu.noMagicShelves') }}</span>
+          </li>
         }
 
       </ul>

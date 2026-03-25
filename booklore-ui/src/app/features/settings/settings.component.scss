@@ -1,33 +1,88 @@
-.settings-wrapper {
-  border-radius: 0.75rem;
+// ─── Full-screen overlay (Discord-style settings modal) ──────────────────────
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  background: var(--ground-background);
+}
+
+.settings-dialog {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid var(--p-content-border-color);
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100dvh - 2.5rem);
+  position: relative;
 }
 
-// Nav panel redesign: top tabs and inner sidebar nav are handled by the
-// left rail panel — hide them so only the content body shows.
-.settings-tabs-header {
-  display: none;
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
+.settings-dialog-sidebar {
+  width: 240px;
+  min-width: 240px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.25rem 0.5rem 2rem;
+  background-color: var(--card-background);
+  border-right: 1px solid var(--p-content-border-color);
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
-.settings-sidebar-nav {
-  display: none;
+.settings-dialog-group-header {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary-color);
+  padding: 0.85rem 0.75rem 0.25rem;
+
+  &:first-child { padding-top: 0.25rem; }
 }
 
-.settings-layout {
-  display: flex;
+// ─── Content area ─────────────────────────────────────────────────────────────
+.settings-dialog-content {
   flex: 1;
-  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  min-width: 0;
 }
 
+.settings-section-body {
+  padding: 2rem 2.5rem 3rem;
+  max-width: 860px;
+}
+
+// ─── Close button ─────────────────────────────────────────────────────────────
+.settings-dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--p-content-border-color);
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+}
+
+// ─── Nav items ────────────────────────────────────────────────────────────────
 .settings-nav-item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 6px;
   width: 100%;
   border: none;
@@ -53,14 +108,6 @@
     color: var(--primary-color);
     font-weight: 500;
   }
-}
-
-.settings-section-body {
-  flex: 1;
-  overflow-y: auto;
-  min-width: 0;
-  padding-left: 0.75rem;
-  padding-bottom: 1.5rem;
 }
 
 .settings-nav-item.nav-link {

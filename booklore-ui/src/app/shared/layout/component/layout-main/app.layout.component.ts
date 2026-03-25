@@ -3,7 +3,7 @@ import {RouterOutlet} from '@angular/router';
 import {LayoutService} from './service/app.layout.service';
 import {ToastModule} from 'primeng/toast';
 import {AppNavRailComponent} from '../layout-nav-rail/app.nav-rail.component';
-import {AppNavPanelComponent} from '../layout-nav-panel/app.nav-panel.component';
+import {SettingsOverlayComponent} from '../settings-overlay/settings-overlay.component';
 
 @Component({
   selector: 'app-layout',
@@ -12,7 +12,7 @@ import {AppNavPanelComponent} from '../layout-nav-panel/app.nav-panel.component'
     RouterOutlet,
     ToastModule,
     AppNavRailComponent,
-    AppNavPanelComponent,
+    SettingsOverlayComponent,
   ],
   templateUrl: './app.layout.component.html',
 })

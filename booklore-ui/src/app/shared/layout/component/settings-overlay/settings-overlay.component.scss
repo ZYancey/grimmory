@@ -1,0 +1,109 @@
+// ─── Backdrop ─────────────────────────────────────────────────────────────────
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+// ─── Modal box ────────────────────────────────────────────────────────────────
+.settings-modal {
+  display: flex;
+  flex-direction: row;
+  width: 85dvw;
+  height: 85dvh;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: var(--ground-background);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
+.settings-modal-sidebar {
+  width: 230px;
+  min-width: 230px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.25rem 0.5rem 2rem;
+  background-color: var(--card-background);
+  border-right: 1px solid var(--p-content-border-color);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.settings-modal-group-header {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary-color);
+  padding: 0.85rem 0.75rem 0.25rem;
+
+  &:first-child { padding-top: 0.25rem; }
+}
+
+// ─── Content area ─────────────────────────────────────────────────────────────
+.settings-modal-content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  min-width: 0;
+  padding: 2rem 2.5rem 3rem;
+}
+
+// ─── Close button ─────────────────────────────────────────────────────────────
+.settings-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--p-content-border-color);
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  transition: background 0.15s;
+
+  &:hover { background: var(--surface-hover); }
+}
+
+// ─── Nav items ────────────────────────────────────────────────────────────────
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+  text-align: left;
+  transition: background 150ms ease, color 150ms ease;
+
+  i { font-size: 0.85rem; flex-shrink: 0; }
+
+  &:hover {
+    background: var(--p-content-hover-background);
+    color: var(--text-color);
+  }
+
+  &.active {
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--primary-color);
+    font-weight: 500;
+  }
+}
