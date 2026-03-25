@@ -157,7 +157,7 @@ export class AppNavRailComponent implements OnDestroy {
   }
   openShelfCreateDialog(event: Event): void {
     event.stopPropagation();
-    this.dialogLauncher.openShelfCreateDialog();
+    this.dialogLauncher.openShelfTypePicker();
   }
   openMagicShelfCreateDialog(event: Event): void {
     event.stopPropagation();

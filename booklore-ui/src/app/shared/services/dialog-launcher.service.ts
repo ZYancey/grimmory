@@ -16,6 +16,7 @@ import {MetadataReviewDialogComponent} from '../../features/metadata/component/m
 import {MetadataRefreshType} from '../../features/metadata/model/request/metadata-refresh-type.enum';
 import {MetadataFetchOptionsComponent} from '../../features/metadata/component/metadata-options-dialog/metadata-fetch-options/metadata-fetch-options.component';
 import {ShelfEditDialogComponent} from '../../features/book/components/shelf-edit-dialog/shelf-edit-dialog.component';
+import {ShelfTypePickerDialogComponent} from '../../features/book/components/shelf-type-picker-dialog/shelf-type-picker-dialog.component';
 import {IconPickerComponent} from '../components/icon-picker/icon-picker-component';
 
 /**
@@ -102,6 +103,14 @@ export class DialogLauncherService {
         libraryId: libraryId,
         metadataRefreshType: MetadataRefreshType.LIBRARY,
       },
+    });
+  }
+
+  openShelfTypePicker(): DynamicDialogRef | null {
+    return this.openDialog(ShelfTypePickerDialogComponent, {
+      showHeader: false,
+      styleClass: `${DialogSize.SM} ${DialogStyle.MINIMAL}`,
+      data: {},
     });
   }
 

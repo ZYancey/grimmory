@@ -1,0 +1,30 @@
+<div class="shelf-type-picker">
+  <h2 class="shelf-type-title">Create a Shelf</h2>
+  <p class="shelf-type-subtitle">Choose the type of shelf to create</p>
+
+  <div class="shelf-type-options">
+
+    <button class="shelf-type-option" (click)="selectShelf()">
+      <div class="shelf-type-icon">
+        <i class="pi pi-bookmark"></i>
+      </div>
+      <div class="shelf-type-info">
+        <span class="shelf-type-name">Shelf</span>
+        <span class="shelf-type-desc">Manually organize books into named collections</span>
+      </div>
+      <i class="pi pi-chevron-right shelf-type-arrow"></i>
+    </button>
+
+    <button class="shelf-type-option" (click)="selectMagicShelf()">
+      <div class="shelf-type-icon magic">
+        <i class="pi pi-sparkles"></i>
+      </div>
+      <div class="shelf-type-info">
+        <span class="shelf-type-name">Magic Shelf</span>
+        <span class="shelf-type-desc">Auto-populate books using rules and filters</span>
+      </div>
+      <i class="pi pi-chevron-right shelf-type-arrow"></i>
+    </button>
+
+  </div>
+</div>
