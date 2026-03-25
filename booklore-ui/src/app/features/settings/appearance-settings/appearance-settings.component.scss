@@ -1,0 +1,66 @@
+@use '../../../shared/styles/settings-shared' as settings;
+
+.appearance-container {
+  @include settings.settings-page-container;
+}
+
+.appearance-header {
+  @include settings.settings-page-header;
+}
+
+h2.appearance-title {
+  @include settings.settings-page-title;
+}
+
+p.appearance-description {
+  @include settings.settings-page-description;
+}
+
+.appearance-card {
+  @include settings.settings-card;
+}
+
+.appearance-section-header {
+  @include settings.settings-section-header;
+}
+
+.appearance-section-title {
+  @include settings.settings-section-title;
+}
+
+.appearance-section-description {
+  @include settings.settings-section-description;
+}
+
+.appearance-section-body {
+  @include settings.settings-section-body;
+  padding-top: 0.75rem;
+}
+
+.appearance-swatches {
+  @include settings.settings-section-body;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.color-swatch {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 120ms ease;
+
+  &.active {
+    outline-color: var(--primary-color);
+  }
+
+  &:hover {
+    outline-color: var(--p-text-muted-color);
+  }
+}

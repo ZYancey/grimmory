@@ -1,17 +1,38 @@
 {
   "tabs": {
-    "reader": "Reader",
-    "view": "View",
-    "metadata1": "Metadata 1",
-    "metadata2": "Metadata 2",
-    "application": "Application",
+    "reading": "Reading",
+    "metadata": "Metadata",
+    "usersAccess": "Users & Access",
+    "integrations": "Integrations",
+    "system": "System"
+  },
+  "sections": {
+    "display": "Display",
+    "readerPreferences": "Reading",
+    "appearance": "Appearance",
+    "readingStats": "Reading Stats",
+    "providers": "Providers & Settings",
+    "libraryOverrides": "Per Library",
+    "fileNaming": "File Naming",
+    "metadataManager": "Metadata Manager",
     "users": "Users",
+    "authentication": "Authentication",
     "email": "Email",
-    "patterns": "Patterns",
-    "authentication": "OIDC",
+    "opds": "OPDS & Komga",
+    "devices": "Device Sync",
+    "general": "General",
     "tasks": "Tasks",
-    "auditLogs": "Audit Logs",
-    "opds": "OPDS",
-    "devices": "Devices"
+    "auditLog": "Audit Log",
+    "libraryStats": "Library Stats"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Customize the language, accent color, and surface palette for the Grimmory interface.",
+    "language": "Language",
+    "languageDescription": "Choose the display language for the interface.",
+    "primaryColor": "Accent Color",
+    "primaryColorDescription": "Select the primary accent color used throughout the interface.",
+    "surfaceColor": "Surface Palette",
+    "surfaceColorDescription": "Choose the background and surface tone for panels, cards, and sidebars."
   }
 }

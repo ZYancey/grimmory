@@ -1,5 +1,82 @@
-.settings-container {
+.settings-wrapper {
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid var(--p-content-border-color);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 6rem);
+}
+
+// Remove the empty panel area PrimeNG renders below the tab strip
+:host ::ng-deep .settings-tabs-header .p-tabpanels {
+  display: none;
+}
+
+// Tighten the tab strip bottom border so it flows into the sidebar layout
+:host ::ng-deep .settings-tabs-header .p-tabs {
+  border-radius: 0;
+}
+
+.settings-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.settings-sidebar-nav {
+  width: 190px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--p-content-border-color);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+  text-align: left;
+  transition: background 150ms ease, color 150ms ease;
+
+  i {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: var(--p-content-hover-background);
+    color: var(--text-color);
+  }
+
+  &.active {
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--primary-color);
+    font-weight: 500;
+  }
+}
+
+.settings-section-body {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+  padding-left: 0.75rem;
+  padding-bottom: 1.5rem;
+}
+
+.settings-nav-item.nav-link {
+  .nav-link-arrow {
+    margin-left: auto;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
 }

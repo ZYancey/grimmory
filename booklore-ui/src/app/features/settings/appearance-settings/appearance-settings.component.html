@@ -1,0 +1,68 @@
+<ng-container *transloco="let t; prefix: 'settings.appearance'">
+  <div class="appearance-container">
+
+    <div class="appearance-header">
+      <h2 class="appearance-title">{{ t('title') }}</h2>
+      <p class="appearance-description">{{ t('description') }}</p>
+    </div>
+
+    <!-- Language -->
+    <div class="appearance-card">
+      <div class="appearance-section-header">
+        <span class="appearance-section-title">{{ t('language') }}</span>
+        <span class="appearance-section-description">{{ t('languageDescription') }}</span>
+      </div>
+      <div class="appearance-section-body">
+        <p-select
+          [options]="langOptions"
+          [ngModel]="activeLang"
+          (ngModelChange)="switchLanguage($event)"
+          optionLabel="label"
+          optionValue="value"
+          [style]="{'width': '220px'}">
+        </p-select>
+      </div>
+    </div>
+
+    <!-- Primary color -->
+    <div class="appearance-card">
+      <div class="appearance-section-header">
+        <span class="appearance-section-title">{{ t('primaryColor') }}</span>
+        <span class="appearance-section-description">{{ t('primaryColorDescription') }}</span>
+      </div>
+      <div class="appearance-swatches">
+        @for (color of primaryColors(); track color.name) {
+          <button
+            type="button"
+            [title]="color.name"
+            class="color-swatch"
+            [class.active]="color.name === selectedPrimary()"
+            [style.background-color]="color.name === 'noir' ? 'var(--text-color)' : (color.palette['500'] || 'transparent')"
+            (click)="updateColor($event, 'primary', color.name)">
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Surface color -->
+    <div class="appearance-card">
+      <div class="appearance-section-header">
+        <span class="appearance-section-title">{{ t('surfaceColor') }}</span>
+        <span class="appearance-section-description">{{ t('surfaceColorDescription') }}</span>
+      </div>
+      <div class="appearance-swatches">
+        @for (surface of surfaces; track surface.name) {
+          <button
+            type="button"
+            [title]="surface.name"
+            class="color-swatch"
+            [class.active]="selectedSurface() ? selectedSurface() === surface.name : surface.name === 'zinc'"
+            [style.background-color]="surface.name === 'noir' ? 'var(--text-color)' : surface.palette['500']"
+            (click)="updateColor($event, 'surface', surface.name)">
+          </button>
+        }
+      </div>
+    </div>
+
+  </div>
+</ng-container>

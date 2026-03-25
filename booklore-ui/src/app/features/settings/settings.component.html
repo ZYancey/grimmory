@@ -1,145 +1,132 @@
-<ng-container *transloco="let t; prefix: 'settings.tabs'">
+<ng-container *transloco="let t; prefix: 'settings'">
   @if (userService.currentUser(); as currentUser) {
     @if (currentUser) {
-      <div class="settings-container">
-        <p-tabs [(value)]="activeTab" lazy scrollable>
+      <div class="settings-wrapper">
+
+        <!-- Top-level tabs (5 tabs, no overflow) -->
+        <p-tabs [(value)]="activeTab" class="settings-tabs-header">
           <p-tablist>
-            <p-tab [value]="SettingsTab.ReaderSettings">
-              <i class="pi pi-book"></i> {{ t('reader') }}
-            </p-tab>
-            <p-tab [value]="SettingsTab.ViewPreferences">
-              <i class="pi pi-desktop"></i> {{ t('view') }}
+            <p-tab [value]="SettingsTab.Reading">
+              <i class="pi pi-book"></i> {{ t('tabs.reading') }}
             </p-tab>
             @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-              <p-tab [value]="SettingsTab.MetadataSettings">
-                <i class="pi pi-sliders-h"></i> {{ t('metadata1') }}
-              </p-tab>
-              <p-tab [value]="SettingsTab.LibraryMetadataSettings">
-                <i class="pi pi-database"></i> {{ t('metadata2') }}
-              </p-tab>
-            }
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
-              <p-tab [value]="SettingsTab.ApplicationSettings">
-                <i class="pi pi-cog"></i> {{ t('application') }}
+              <p-tab [value]="SettingsTab.Metadata">
+                <i class="pi pi-sliders-h"></i> {{ t('tabs.metadata') }}
               </p-tab>
             }
             @if (currentUser.permissions.admin) {
-              <p-tab [value]="SettingsTab.UserManagement">
-                <i class="pi pi-users"></i> {{ t('users') }}
+              <p-tab [value]="SettingsTab.UsersAccess">
+                <i class="pi pi-users"></i> {{ t('tabs.usersAccess') }}
               </p-tab>
             }
-            <p-tab [value]="SettingsTab.EmailSettingsV2">
-              <i class="pi pi-envelope"></i> {{ t('email') }}
+            <p-tab [value]="SettingsTab.Integrations">
+              <i class="pi pi-link"></i> {{ t('tabs.integrations') }}
             </p-tab>
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-              <p-tab [value]="SettingsTab.NamingPattern">
-                <i class="pi pi-sitemap"></i> {{ t('patterns') }}
+            @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences || currentUser.permissions.canAccessTaskManager) {
+              <p-tab [value]="SettingsTab.System">
+                <i class="pi pi-server"></i> {{ t('tabs.system') }}
               </p-tab>
             }
-            @if (currentUser.permissions.admin) {
-              <p-tab [value]="SettingsTab.AuthenticationSettings">
-                <i class="pi pi-lock"></i> {{ t('authentication') }}
-              </p-tab>
-            }
-            @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
-              <p-tab [value]="SettingsTab.Tasks">
-                <i class="pi pi-list-check"></i> {{ t('tasks') }}
-              </p-tab>
-            }
-            @if (currentUser.permissions.admin) {
-              <p-tab [value]="SettingsTab.AuditLogs">
-                <i class="pi pi-history"></i> {{ t('auditLogs') }}
-              </p-tab>
-            }
-            <p-tab [value]="SettingsTab.OpdsV2">
-              <i class="pi pi-globe"></i> {{ t('opds') }}
-            </p-tab>
-            <p-tab [value]="SettingsTab.DeviceSettings">
-              <i class="pi pi-mobile"></i> {{ t('devices') }}
-            </p-tab>
           </p-tablist>
-          <p-tabpanels>
-            <p-tabpanel [value]="SettingsTab.ReaderSettings">
-              <ng-template #content>
-                <app-reader-preferences></app-reader-preferences>
-              </ng-template>
-            </p-tabpanel>
-            <p-tabpanel [value]="SettingsTab.ViewPreferences">
-              <ng-template #content>
-                <app-view-preferences-parent></app-view-preferences-parent>
-              </ng-template>
-            </p-tabpanel>
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-              <p-tabpanel [value]="SettingsTab.MetadataSettings">
-                <ng-template #content>
-                  <app-metadata-settings-component></app-metadata-settings-component>
-                </ng-template>
-              </p-tabpanel>
-              <p-tabpanel [value]="SettingsTab.LibraryMetadataSettings">
-                <ng-template #content>
-                  <app-library-metadata-settings-component></app-library-metadata-settings-component>
-                </ng-template>
-              </p-tabpanel>
-            }
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
-              <p-tabpanel [value]="SettingsTab.ApplicationSettings">
-                <ng-template #content>
-                  <app-global-preferences></app-global-preferences>
-                </ng-template>
-              </p-tabpanel>
-            }
-            @if (currentUser.permissions.admin) {
-              <p-tabpanel [value]="SettingsTab.UserManagement">
-                <ng-template #content>
-                  <app-user-management></app-user-management>
-                </ng-template>
-              </p-tabpanel>
-            }
-            <p-tabpanel [value]="SettingsTab.EmailSettingsV2">
-              <ng-template #content>
-                <app-email-v2></app-email-v2>
-              </ng-template>
-            </p-tabpanel>
-            @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
-              <p-tabpanel [value]="SettingsTab.NamingPattern">
-                <ng-template #content>
-                  <app-file-naming-pattern></app-file-naming-pattern>
-                </ng-template>
-              </p-tabpanel>
-            }
-            @if (currentUser.permissions.admin) {
-              <p-tabpanel [value]="SettingsTab.AuthenticationSettings">
-                <ng-template #content>
-                  <app-authentication-settings></app-authentication-settings>
-                </ng-template>
-              </p-tabpanel>
-            }
-            @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
-              <p-tabpanel [value]="SettingsTab.Tasks">
-                <ng-template #content>
-                  <app-task-management></app-task-management>
-                </ng-template>
-              </p-tabpanel>
-            }
-            @if (currentUser.permissions.admin) {
-              <p-tabpanel [value]="SettingsTab.AuditLogs">
-                <ng-template #content>
-                  <app-audit-logs></app-audit-logs>
-                </ng-template>
-              </p-tabpanel>
-            }
-            <p-tabpanel [value]="SettingsTab.OpdsV2">
-              <ng-template #content>
-                <app-opds-settings></app-opds-settings>
-              </ng-template>
-            </p-tabpanel>
-            <p-tabpanel [value]="SettingsTab.DeviceSettings">
-              <ng-template #content>
-                <app-device-settings-component></app-device-settings-component>
-              </ng-template>
-            </p-tabpanel>
-          </p-tabpanels>
         </p-tabs>
+
+        <!-- Sidebar + content layout -->
+        <div class="settings-layout">
+          <nav class="settings-sidebar-nav">
+            @for (item of sidebarItems(currentUser); track item.section) {
+              <button
+                class="settings-nav-item"
+                [class.active]="activeSection === item.section && !item.navRoute"
+                [class.nav-link]="!!item.navRoute"
+                (click)="handleSidebarClick(item)">
+                <i class="pi {{ item.icon }}"></i>
+                <span>{{ t('sections.' + item.labelKey) }}</span>
+                @if (item.navRoute) {
+                  <i class="pi pi-arrow-right nav-link-arrow"></i>
+                }
+              </button>
+            }
+          </nav>
+
+          <div class="settings-section-body">
+            @switch (activeSection) {
+
+              @case (SettingsSection.Display) {
+                <app-view-preferences-parent />
+              }
+
+              @case (SettingsSection.ReaderPrefs) {
+                <app-reader-preferences />
+              }
+
+              @case (SettingsSection.Appearance) {
+                <app-appearance-settings />
+              }
+
+              @case (SettingsSection.Providers) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-metadata-settings-component />
+                }
+              }
+
+              @case (SettingsSection.LibraryOverrides) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-library-metadata-settings-component />
+                }
+              }
+
+              @case (SettingsSection.FileNaming) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageMetadataConfig) {
+                  <app-file-naming-pattern />
+                }
+              }
+
+              @case (SettingsSection.Users) {
+                @if (currentUser.permissions.admin) {
+                  <app-user-management />
+                }
+              }
+
+              @case (SettingsSection.Authentication) {
+                @if (currentUser.permissions.admin) {
+                  <app-authentication-settings />
+                }
+              }
+
+              @case (SettingsSection.Email) {
+                <app-email-v2 />
+              }
+
+              @case (SettingsSection.Opds) {
+                <app-opds-settings />
+              }
+
+              @case (SettingsSection.Devices) {
+                <app-device-settings-component />
+              }
+
+              @case (SettingsSection.General) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canManageGlobalPreferences) {
+                  <app-global-preferences />
+                }
+              }
+
+              @case (SettingsSection.Tasks) {
+                @if (currentUser.permissions.admin || currentUser.permissions.canAccessTaskManager) {
+                  <app-task-management />
+                }
+              }
+
+              @case (SettingsSection.AuditLog) {
+                @if (currentUser.permissions.admin) {
+                  <app-audit-logs />
+                }
+              }
+
+            }
+          </div>
+        </div>
+
       </div>
     }
   }
